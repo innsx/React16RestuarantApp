@@ -56,7 +56,27 @@ export default function SearchFoodItem(props) {
 
   const classes = useStyeles();
 
-  const { addFoodItem, orderedFoodItems } = props;
+  const { values, setValues } = props;
+
+  let orderedFoodItems = values.orderDetails;
+
+  const addFoodItem = (foodItem) => {
+    // declaring & initializing orderDetailsObj
+    let orderDetailsObj = {
+      orderMasterId: values.orderMasterId,
+      orderDetails: 0,
+      foodItemId: foodItem.foodItemId,
+      quantity: 1,
+      customerId: values.customerId,
+      foodItemPrice: foodItem.price,
+      foodItemName: foodItem.foodItemName,
+    };
+
+    setValues({
+      ...values,
+      orderDetails: [...values.orderDetails, orderDetailsObj],
+    });
+  };
 
   useEffect(() => {
     CreateAPIEndpoint(ENDPOINTS.FOODITEMS)
@@ -100,13 +120,13 @@ export default function SearchFoodItem(props) {
 
       <List className={classes.listRoot}>
         {searchList.map((item, index) => (
-          <ListItem key={index}>
+          <ListItem key={index} onClick={(e) => addFoodItem(item)}>
             <ListItemText
               primary={item.foodItemName}
-              secondary={"$" + item.price}
+              secondary={"$" + item.foodItemPrice}
             ></ListItemText>
-            <ListItemSecondaryAction onClick={(e) => addFoodItem(item)}>
-              <IconButton>
+            <ListItemSecondaryAction>
+              <IconButton onClick={(e) => addFoodItem(item)}>
                 <PlusOneTwoToneIcon />
                 <ArrowForwardIosTwoToneIcon />
               </IconButton>

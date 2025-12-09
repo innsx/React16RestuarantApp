@@ -16,6 +16,7 @@ export default function UseForm(getFreshModelObject) {
 
     setErrors({});
   };
+
   return {
     values,
     setValues,
